@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - Glowup Salon</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-sparkles"></i> Glowup
+                </a>
+            </div>
+            
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#about" class="nav-link">About Us</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="#" class="nav-link" id="bookBtn">Book Appointment</a></li>
+                <li id="signInLi" style="display: none;"><a href="login.html" class="nav-link nav-auth">Sign In</a></li>
+                <li id="signOutLi">
+                    <a href="#" class="nav-link nav-auth" id="signOutBtn">Sign Out</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Bookings Container -->
+    <div class="bookings-container">
+        <div class="bookings-header">
+            <h2>Your Appointments</h2>
+            <p id="userGreeting" style="color: #889063; margin-top: 0.5rem;">Here's all your bookings at Glowup</p>
+        </div>
+
+        <div class="bookings-list"></div>
+    </div>
+
+    <!-- Book Appointment Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <h2>Book Your Glow</h2>
+            <p class="modal-subtitle">Schedule your appointment and let's make magic happen</p>
+            
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="name">Your Name *</label>
+                    <input type="text" id="name" name="name" required placeholder="What's your name?">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required placeholder="your@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="+91 XXXX XXX XXX">
+                </div>
+
+                <div class="form-group">
+                    <label for="service">Select Service *</label>
+                    <select id="service" name="service" required>
+                        <option value="">Choose a service...</option>
+                        <optgroup label="Hair Services">
+                            <option value="Hair Cut">Hair Cut</option>
+                            <option value="Hair Color">Hair Color</option>
+                            <option value="Hair Spa">Hair Spa</option>
+                            <option value="Keratin Treatment">Keratin Treatment</option>
+                        </optgroup>
+                        <optgroup label="Facials & Skincare">
+                            <option value="Hydra Facial">Hydra Facial</option>
+                            <option value="Acne Facial">Acne Facial</option>
+                            <option value="Chemical Peel">Chemical Peel</option>
+                            <option value="Anti-Aging Facial">Anti-Aging Facial</option>
+                        </optgroup>
+                        <optgroup label="Nails">
+                            <option value="Gel Manicure">Gel Manicure</option>
+                            <option value="Gel Pedicure">Gel Pedicure</option>
+                            <option value="Nail Art">Nail Art</option>
+                            <option value="Acrylic Extensions">Acrylic Extensions</option>
+                        </optgroup>
+                        <optgroup label="Makeup & Styling">
+                            <option value="Bridal Makeup">Bridal Makeup</option>
+                            <option value="Party Makeup">Party Makeup</option>
+                            <option value="Hair Styling">Hair Styling</option>
+                        </optgroup>
+                        <optgroup label="Wellness">
+                            <option value="Full Body Massage">Full Body Massage</option>
+                            <option value="Aromatherapy Massage">Aromatherapy Massage</option>
+                            <option value="Spa Package">Spa Package</option>
+                        </optgroup>
+                        <optgroup label="Premium">
+                            <option value="The Full Glow-Up">The Full Glow-Up</option>
+                            <option value="Spa Day">Spa Day</option>
+                            <option value="Premium Package">Premium Package</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Preferred Date *</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="time">Preferred Time *</label>
+                    <input type="time" id="time" name="time" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Additional Notes</label>
+                    <textarea id="notes" name="notes" placeholder="Any specific requests? Let us know!"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Book Appointment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Glowup Salon</h3>
+                <p>Your vibe, your style, your glow.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Location</h4>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Beauty Lane, Hyderabad, India</p>
+                <p><i class="fas fa-phone"></i> +91 9876543210</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p><i class="fas fa-envelope"></i> hello@glowupsalon.com</p>
+                <p><i class="fas fa-clock"></i> Mon-Sun: 10 AM - 8 PM</p>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Glowup Salon. Made with love for your glow.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Pre-fill form with current user data
+        window.addEventListener('load', () => {
+            if (currentUser) {
+                document.getElementById('name').value = currentUser.name || '';
+                document.getElementById('email').value = currentUser.email || '';
+                document.getElementById('phone').value = currentUser.phone || '';
+                document.getElementById('userGreeting').textContent = `Welcome back, ${currentUser.name}! Here's all your bookings at Glowup`;
+            }
+        });
+    </script>
+</body>
+</html>

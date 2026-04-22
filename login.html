@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Glowup Salon</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-sparkles"></i> Glowup
+                </a>
+            </div>
+            
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#about" class="nav-link">About Us</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li id="signInLi"><a href="login.html" class="nav-link nav-auth">Sign In</a></li>
+                <li id="signOutLi" style="display: none;">
+                    <a href="#" class="nav-link nav-auth" id="signOutBtn">Sign Out</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Login Container -->
+    <div class="login-container">
+        <div class="login-card">
+            <h2>Welcome Back</h2>
+            <p style="color: #889063; margin-bottom: 2rem; font-size: 0.95rem;">Sign in to view your bookings and manage your appointments</p>
+
+            <form class="login-form" id="loginForm">
+                <input 
+                    type="email" 
+                    id="loginEmail" 
+                    placeholder="your@email.com" 
+                    required
+                    autocomplete="email"
+                >
+                <input 
+                    type="password" 
+                    id="loginPassword" 
+                    placeholder="Password" 
+                    required
+                    autocomplete="current-password"
+                >
+                <button type="submit" class="login-btn">Sign In</button>
+            </form>
+
+            <div class="signup-link">
+                Don't have an account? <a href="#" onclick="toggleForms()">Create one</a>
+            </div>
+
+            <!-- Signup Form (Hidden by default) -->
+            <div id="signupFormContainer" style="display: none; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(137, 144, 99, 0.2);">
+                <h3 style="color: #4c3d19; margin-bottom: 1rem;">Create Account</h3>
+                <form class="login-form" id="signupForm">
+                    <input 
+                        type="text" 
+                        id="signupName" 
+                        placeholder="Your Name" 
+                        required
+                    >
+                    <input 
+                        type="email" 
+                        id="signupEmail" 
+                        placeholder="your@email.com" 
+                        required
+                        autocomplete="email"
+                    >
+                    <input 
+                        type="password" 
+                        id="signupPassword" 
+                        placeholder="Password (min. 6 characters)" 
+                        required
+                        minlength="6"
+                        autocomplete="new-password"
+                    >
+                    <input 
+                        type="tel" 
+                        id="signupPhone" 
+                        placeholder="+91 XXXX XXX XXX"
+                        required
+                    >
+                    <button type="submit" class="login-btn">Create Account</button>
+                </form>
+
+                <div class="signup-link">
+                    Already have an account? <a href="#" onclick="toggleForms()">Sign in</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why Sign In Section -->
+    <section style="background: linear-gradient(135deg, var(--light-gray) 0%, rgba(229, 215, 196, 0.3) 100%); padding: 4rem 2rem; margin-top: 3rem;">
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #4c3d19; text-align: center; margin-bottom: 3rem;">Why Sign In?</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                <div style="text-align: center;">
+                    <i class="fas fa-calendar-check" style="font-size: 2.5rem; color: #cfbb19; margin-bottom: 1rem;"></i>
+                    <h3 style="color: #4c3d19; margin-bottom: 0.5rem;">Manage Bookings</h3>
+                    <p style="color: #889063;">View, edit, and cancel your appointments anytime</p>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-history" style="font-size: 2.5rem; color: #cfbb19; margin-bottom: 1rem;"></i>
+                    <h3 style="color: #4c3d19; margin-bottom: 0.5rem;">Booking History</h3>
+                    <p style="color: #889063;">Keep track of all your past appointments</p>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-bell" style="font-size: 2.5rem; color: #cfbb19; margin-bottom: 1rem;"></i>
+                    <h3 style="color: #4c3d19; margin-bottom: 0.5rem;">Reminders</h3>
+                    <p style="color: #889063;">Get notified about upcoming appointments</p>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-gift" style="font-size: 2.5rem; color: #cfbb19; margin-bottom: 1rem;"></i>
+                    <h3 style="color: #4c3d19; margin-bottom: 0.5rem;">Exclusive Offers</h3>
+                    <p style="color: #889063;">Access special deals and loyalty rewards</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Glowup Salon</h3>
+                <p>Your vibe, your style, your glow.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Location</h4>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Beauty Lane, Hyderabad, India</p>
+                <p><i class="fas fa-phone"></i> +91 9876543210</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p><i class="fas fa-envelope"></i> hello@glowupsalon.com</p>
+                <p><i class="fas fa-clock"></i> Mon-Sun: 10 AM - 8 PM</p>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Glowup Salon. Made with love for your glow.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Form toggle functionality
+        function toggleForms() {
+            const loginForm = document.getElementById('loginForm').parentElement;
+            const signupContainer = document.getElementById('signupFormContainer');
+            
+            loginForm.style.display = loginForm.style.display === 'none' ? 'flex' : 'none';
+            signupContainer.style.display = signupContainer.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // Handle signup form submission
+        document.getElementById('signupForm')?.addEventListener('submit', handleSignup);
+
+        function handleSignup(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const phone = document.getElementById('signupPhone').value;
+
+            if (name && email && password && phone) {
+                const user = {
+                    name: name,
+                    email: email,
+                    phone: phone
+                };
+
+                // Save user session
+                localStorage.setItem('glowupUser', JSON.stringify(user));
+                
+                showAlert('Account created! Welcome to Glowup! 🎉', 'success');
+
+                setTimeout(() => {
+                    window.location.href = 'bookings.html';
+                }, 1500);
+            } else {
+                showAlert('Please fill in all fields', 'error');
+            }
+        }
+    </script>
+</body>
+</html>
